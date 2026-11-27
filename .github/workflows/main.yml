@@ -1,8 +1,9 @@
-name: Build Mini Kasir EXE
+name: Build Mini Kasir
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -14,10 +15,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Compile C++
-        run: g++ main.cpp -o MiniKasir.exe -static -static-libgcc -static-libstdc++
+        run: |
+          g++ main.cpp -o Mini-Kasir.exe -std=c++17
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: Mini-Kasir-EXE
-          path: MiniKasir.exe
+          name: Mini-Kasir
+          path: Mini-Kasir.exe
