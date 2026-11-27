@@ -1,110 +1,65 @@
 #include <iostream>
-#include <iomanip>
-#include <string>
 using namespace std;
 
 int main() {
-    int pilihan, jumlah;
+    string makanan[3] = {"Pecel", "Soto", "Rawon"};
+    int hargaMakanan[3] = {10000, 12000, 15000};
+
+    string minuman[2] = {"Teh", "Kopi"};
+    int hargaMinuman[2] = {3000, 5000};
+
+    int pilihMakan, pilihMinum;
     int total = 0;
-    int harga = 0;
-    int uang, kembalian;
 
-    string namaMenu;
-    
-    cout << "====================================\n";
-    cout << "       SELAMAT DATANG DI KASIR      \n";
-    cout << "          WARUNG MAKAN              \n";
-    cout << "====================================\n";
+    cout << "===== MINI KASIR =====" << endl;
 
-    cout << "\n             DAFTAR MENU            \n";
-    cout << "------------------------------------\n";
-    cout << " 1. Pecel          Rp 10.000\n";
-    cout << " 2. Minum Teh      Rp  3.000\n";
-    cout << " 3. Kopi           Rp  5.000\n";
-    cout << " 4. Nasi Goreng    Rp 15.000\n";
-    cout << " 5. Mie Goreng     Rp 12.000\n";
-    cout << "------------------------------------\n";
-
-    while (true) {
-        cout << "\nPilih menu (1-5)";
-        cout << " atau 0 untuk selesai: ";
-        cin >> pilihan;
-
-        if (pilihan == 0) {
-            break;
-        }
-
-        switch (pilihan) {
-            case 1:
-                namaMenu = "Pecel";
-                harga = 10000;
-                break;
-
-            case 2:
-                namaMenu = "Minum Teh";
-                harga = 3000;
-                break;
-
-            case 3:
-                namaMenu = "Kopi";
-                harga = 5000;
-                break;
-
-            case 4:
-                namaMenu = "Nasi Goreng";
-                harga = 15000;
-                break;
-
-            case 5:
-                namaMenu = "Mie Goreng";
-                harga = 12000;
-                break;
-
-            default:
-                cout << "Pilihan tidak tersedia!\n";
-                continue;
-        }
-
-        cout << "Menu dipilih : " << namaMenu << endl;
-        cout << "Harga        : Rp " << harga << endl;
-        cout << "Jumlah       : ";
-        cin >> jumlah;
-
-        if (jumlah <= 0) {
-            cout << "Jumlah tidak valid!\n";
-            continue;
-        }
-
-        int subtotal = harga * jumlah;
-        total += subtotal;
-
-        cout << "Subtotal     : Rp " << subtotal << endl;
-        cout << "Pesanan berhasil ditambahkan!\n";
+    cout << "\nMENU MAKANAN" << endl;
+    for (int i = 0; i < 3; i++) {
+        cout << i + 1 << ". " << makanan[i]
+             << " - Rp" << hargaMakanan[i] << endl;
     }
 
-    cout << "\n====================================\n";
-    cout << "           STRUK PEMBAYARAN         \n";
-    cout << "====================================\n";
-    cout << "Total Belanja : Rp " << total << endl;
-    cout << "------------------------------------\n";
+    cout << "\nMENU MINUMAN" << endl;
+    for (int i = 0; i < 2; i++) {
+        cout << i + 1 << ". " << minuman[i]
+             << " - Rp" << hargaMinuman[i] << endl;
+    }
 
-    if (total > 0) {
-        cout << "Uang Bayar    : Rp ";
-        cin >> uang;
+    cout << "0. Tidak membeli minuman" << endl;
 
-        if (uang < total) {
-            cout << "Uang kurang! Transaksi belum selesai.\n";
-        } else {
-            kembalian = uang - total;
+    cout << "\nPilih makanan (1-3): ";
+    cin >> pilihMakan;
 
-            cout << "Kembalian     : Rp " << kembalian << endl;
-            cout << "====================================\n";
-            cout << "    TERIMA KASIH TELAH BERBELANJA   \n";
-            cout << "====================================\n";
-        }
+    if (pilihMakan < 1 || pilihMakan > 3) {
+        cout << "Pilihan makanan tidak valid!";
+        return 0;
+    }
+
+    cout << "Pilih minuman (0-2): ";
+    cin >> pilihMinum;
+
+    if (pilihMinum < 0 || pilihMinum > 2) {
+        cout << "Pilihan minuman tidak valid!";
+        return 0;
+    }
+
+    total = hargaMakanan[pilihMakan - 1];
+
+    if (pilihMinum != 0) {
+        total += hargaMinuman[pilihMinum - 1];
+    }
+
+    cout << "\n===== STRUK PEMBAYARAN =====" << endl;
+    cout << "Makanan : " << makanan[pilihMakan - 1] << endl;
+
+    if (pilihMinum == 0) {
+        cout << "Minuman : Tidak membeli" << endl;
     } else {
-        cout << "Tidak ada pesanan.\n";
+        cout << "Minuman : " << minuman[pilihMinum - 1] << endl;
     }
+
+    cout << "Total   : Rp" << total << endl;
+    cout << "Terima kasih!" << endl;
 
     return 0;
 }
